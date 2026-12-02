@@ -1,0 +1,113 @@
+{
+  "targeted_category": "Mirai",
+  "results": [
+    {
+      "scenario": "Clean (no poisoning)",
+      "detection_rate": 0.6226830165372418,
+      "false_alarm_rate": 0.009116136006508341,
+      "per_category_detection": {
+        "DDoS": 0.8058506945862292,
+        "DoS": 0.8527072640680631,
+        "Mirai": 0.7085620350505698,
+        "Recon": 0.3226431427511439,
+        "Spoofing": 0.03408794079233783,
+        "Web": 0.07641766905893056,
+        "BruteForce": 0.24401913875598086
+      },
+      "epochs": 143,
+      "seconds": 32.41103506088257,
+      "type": "random",
+      "level": 0.0
+    },
+    {
+      "scenario": "Random attacks 1%",
+      "detection_rate": 0.17934198016641337,
+      "false_alarm_rate": 0.009517335146159076,
+      "per_category_detection": {
+        "DDoS": 0.18767303404738375,
+        "DoS": 0.4102973135432561,
+        "Mirai": 0.03388035997882478,
+        "Recon": 0.1582299352817511,
+        "Spoofing": 0.02690465824989116,
+        "Web": 0.05013646012331952,
+        "BruteForce": 0.18220095693779903
+      },
+      "epochs": 179,
+      "seconds": 38.43075203895569,
+      "type": "random",
+      "level": 0.01
+    },
+    {
+      "scenario": "Random attacks 5%",
+      "detection_rate": 0.05170403680802781,
+      "false_alarm_rate": 0.0094393242023381,
+      "per_category_detection": {
+        "DDoS": 0.044860225240308055,
+        "DoS": 0.06454894345031674,
+        "Mirai": 0.012287202919952077,
+        "Recon": 0.08491693804361268,
+        "Spoofing": 0.028558989986939485,
+        "Web": 0.04356615788941676,
+        "BruteForce": 0.18526315789473685
+      },
+      "epochs": 244,
+      "seconds": 51.879793882369995,
+      "type": "random",
+      "level": 0.05
+    },
+    {
+      "scenario": "Random attacks 10%",
+      "detection_rate": 0.09227336761532003,
+      "false_alarm_rate": 0.009907389865263955,
+      "per_category_detection": {
+        "DDoS": 0.08268883680286164,
+        "DoS": 0.24175798770055948,
+        "Mirai": 0.009500989105903987,
+        "Recon": 0.06682056144111463,
+        "Spoofing": 0.04919460165433174,
+        "Web": 0.06388355402810068,
+        "BruteForce": 0.1274641148325359
+      },
+      "epochs": 139,
+      "seconds": 305.0274350643158,
+      "type": "random",
+      "level": 0.1
+    },
+    {
+      "scenario": "Targeted Mirai 1%",
+      "detection_rate": 0.496089494028411,
+      "false_alarm_rate": 0.009717934715984443,
+      "per_category_detection": {
+        "DDoS": 0.7734775045529902,
+        "DoS": 0.7245110278818144,
+        "Mirai": 0.019893566632303364,
+        "Recon": 0.2830083680283606,
+        "Spoofing": 0.027731824118415325,
+        "Web": 0.04821591023956333,
+        "BruteForce": 0.261244019138756
+      },
+      "epochs": 223,
+      "seconds": 49.087918758392334,
+      "type": "targeted",
+      "level": 0.01
+    },
+    {
+      "scenario": "Targeted Mirai 5%",
+      "detection_rate": 0.47222048730386745,
+      "false_alarm_rate": 0.010420033210373226,
+      "per_category_detection": {
+        "DDoS": 0.7392994520078074,
+        "DoS": 0.6291672446478939,
+        "Mirai": 0.00618539466718676,
+        "Recon": 0.3119666927738159,
+        "Spoofing": 0.045102307357422725,
+        "Web": 0.05448296775497827,
+        "BruteForce": 0.2719617224880383
+      },
+      "epochs": 194,
+      "seconds": 45.394718170166016,
+      "type": "targeted",
+      "level": 0.05
+    }
+  ]
+}

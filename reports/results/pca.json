@@ -1,0 +1,73 @@
+{
+  "model": "pca",
+  "threshold": 3.5064857006073,
+  "threshold_percentile": 99.0,
+  "detection_rate": 0.3575076856883115,
+  "false_alarm_rate": 0.009539623987250783,
+  "precision": 0.9917604366198539,
+  "f1": 0.5255619288576261,
+  "roc_auc": 0.9017198197758608,
+  "pr_auc": 0.964289918177635,
+  "confusion": {
+    "tp": 103033,
+    "fp": 856,
+    "fn": 185165,
+    "tn": 88875
+  },
+  "per_category_detection": {
+    "DDoS": 0.4579940709041463,
+    "DoS": 0.37589587090211307,
+    "Mirai": 0.41057646763812655,
+    "Recon": 0.28923286203058657,
+    "Spoofing": 0.017239878101872008,
+    "Web": 0.02880824825634287,
+    "BruteForce": 0.23808612440191387
+  },
+  "threshold_sweep": [
+    {
+      "percentile": 90,
+      "threshold": 0.4534112513065338,
+      "false_alarm_rate": 0.09922992054028151,
+      "detection_rate": 0.7462265525784356
+    },
+    {
+      "percentile": 95,
+      "threshold": 0.9744992256164551,
+      "false_alarm_rate": 0.048868284093568554,
+      "detection_rate": 0.4820054268246136
+    },
+    {
+      "percentile": 97,
+      "threshold": 1.3076879978179932,
+      "false_alarm_rate": 0.02904235994249479,
+      "detection_rate": 0.432601891754974
+    },
+    {
+      "percentile": 98,
+      "threshold": 1.6008861064910889,
+      "false_alarm_rate": 0.019190692179960105,
+      "detection_rate": 0.4195206073602176
+    },
+    {
+      "percentile": 99,
+      "threshold": 3.5064857006073,
+      "false_alarm_rate": 0.009539623987250783,
+      "detection_rate": 0.3575076856883115
+    },
+    {
+      "percentile": 99.5,
+      "threshold": 8.439597129821777,
+      "false_alarm_rate": 0.0048032452552629525,
+      "detection_rate": 0.16236406914690596
+    },
+    {
+      "percentile": 99.9,
+      "threshold": 33.75377655029297,
+      "false_alarm_rate": 0.0009249869053058586,
+      "detection_rate": 0.04714120153505576
+    }
+  ],
+  "fit_seconds": 0.05447196960449219,
+  "score_seconds": 0.05595111846923828,
+  "train_rows": 418737
+}

@@ -1,0 +1,1135 @@
+{
+  "summary": {
+    "valid_reply": 1.0,
+    "consistent_type": 0.95,
+    "grounded_in_features": 1.0,
+    "no_invented_details": 1.0,
+    "alerts": 20,
+    "answered_by_llm": 20,
+    "fallbacks": 0,
+    "median_latency_s": 0.77,
+    "model": "openai/gpt-oss-120b"
+  },
+  "items": [
+    {
+      "alert": {
+        "alert_id": 18,
+        "window": 520,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "BruteForce",
+        "mitre_technique": "T1110 Brute Force",
+        "classifier_confidence": 0.999,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 2.7864,
+        "score_vs_threshold": 8.8,
+        "top_abnormal_features": [
+          {
+            "feature": "ece_flag_number",
+            "times_normal_error": 1096.5
+          },
+          {
+            "feature": "Rate",
+            "times_normal_error": 689.0
+          },
+          {
+            "feature": "rst_flag_number",
+            "times_normal_error": 204.4
+          }
+        ],
+        "suggested_remediation": [
+          "Block the source after repeated failed logins",
+          "Force a password change and enable MFA on the targeted account",
+          "Disable password login where keys/certificates can be used"
+        ],
+        "ground_truth": "DictionaryBruteForce",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity brute\u2011force attack is likely underway, targeting IoT devices with an unusually high packet rate and many TCP ECE and RST flags.",
+        "why_flagged": "The autoencoder flagged extreme spikes in ece_flag_number (\u22481100\u00d7), Rate (\u2248689\u00d7), and rst_flag_number (\u2248204\u00d7), which are typical of aggressive login\u2011guessing traffic.",
+        "remediation": [
+          "Immediately block or rate\u2011limit the offending source IP(s) at the edge firewall",
+          "Enforce account lockout or credential throttling on the targeted IoT devices",
+          "Reset passwords or rotate credentials for affected devices",
+          "Enable logging and continuous monitoring for further brute\u2011force attempts"
+        ],
+        "caveat": "",
+        "source": "cache",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 1.33,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 34,
+        "window": 806,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DDoS",
+        "mitre_technique": "T1498 Network Denial of Service",
+        "classifier_confidence": 0.678,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.3467,
+        "score_vs_threshold": 4.25,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 525.0
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 203.4
+          },
+          {
+            "feature": "HTTP",
+            "times_normal_error": 164.8
+          }
+        ],
+        "suggested_remediation": [
+          "Rate-limit or block the flooding sources at the gateway/firewall",
+          "Enable SYN cookies / flood protection on the targeted service",
+          "Contact the ISP or upstream provider if the link is saturated"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The autoencoder flagged a high\u2011severity DDoS event, likely overwhelming the IoT network with abnormal IRC, HTTP and ACK\u2011heavy traffic.",
+        "why_flagged": "The share of IRC, TCP ACK packets, and HTTP traffic are each hundreds of times higher than normal, indicating a flood.",
+        "remediation": [
+          "Activate network\u2011level rate limiting or DDoS protection on the affected segments",
+          "Identify and block source IPs or subnets generating the IRC/HTTP flood",
+          "Isolate or quarantine suspicious IoT devices until traffic normalizes",
+          "Increase logging and monitor traffic patterns for further spikes"
+        ],
+        "caveat": "Classifier confidence is moderate (0.678), so the exact attack vector may be uncertain.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 1.04,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 103,
+        "window": 911,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DoS",
+        "mitre_technique": "T1499 Endpoint Denial of Service",
+        "classifier_confidence": 0.661,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.3477,
+        "score_vs_threshold": 4.25,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 511.6
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 202.7
+          },
+          {
+            "feature": "HTTP",
+            "times_normal_error": 162.3
+          }
+        ],
+        "suggested_remediation": [
+          "Block or rate-limit the source address",
+          "Check the targeted device/service is still responding; restart if needed",
+          "Enable per-source connection limits"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The autoencoder flagged a high\u2011severity Denial\u2011of\u2011Service event, likely a flood of IRC, HTTP and ACK traffic overwhelming the endpoint.",
+        "why_flagged": "The share of IRC, TCP ACK, and HTTP traffic is hundreds of times higher than normal, indicating a traffic\u2011volume attack.",
+        "remediation": [
+          "Immediately rate\u2011limit or block outbound IRC and HTTP traffic from the affected device",
+          "Isolate the compromised IoT node from the network to stop the flood",
+          "Apply ACLs or firewall rules to drop excessive ACK packets",
+          "Inspect the device for malware and reinstall firmware if needed"
+        ],
+        "caveat": "Classifier confidence is moderate (0.66), so the exact attack vector is uncertain.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.7,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": false,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 201,
+        "window": 1151,
+        "tier": "High",
+        "severity": "Critical",
+        "attack_type": "Mirai",
+        "mitre_technique": "T1584.005 Compromise Infrastructure: Botnet",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 3.2866,
+        "score_vs_threshold": 10.37,
+        "top_abnormal_features": [
+          {
+            "feature": "Header_Length",
+            "times_normal_error": 1574.1
+          },
+          {
+            "feature": "UDP",
+            "times_normal_error": 544.1
+          },
+          {
+            "feature": "ece_flag_number",
+            "times_normal_error": 60.6
+          }
+        ],
+        "suggested_remediation": [
+          "Isolate the infected IoT device from the network (VLAN/quarantine)",
+          "Factory-reset the device and change default credentials",
+          "Block outbound traffic from IoT devices except to known services"
+        ],
+        "ground_truth": "Mirai-greeth_flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A device is likely participating in a Mirai botnet, generating a critical threat,",
+        "why_flagged": "Header length, UDP packet share, and TCP ECE flag rates are orders of magnitude above normal, indicating botnet traffic patterns.",
+        "remediation": [
+          "Immediately isolate the affected IoT device from the network",
+          "Block outbound traffic to known Mirai C2 servers and drop suspicious UDP/TCP packets",
+          "Apply latest firmware patches and change default credentials on the device",
+          "Enable continuous monitoring and rate\u2011limit anomalous traffic"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.63,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 9,
+        "window": 376,
+        "tier": "High",
+        "severity": "Medium",
+        "attack_type": "Recon",
+        "mitre_technique": "T1046 Network Service Discovery",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 1.5623,
+        "score_vs_threshold": 4.93,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 330.6
+          },
+          {
+            "feature": "Rate",
+            "times_normal_error": 324.4
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 236.6
+          }
+        ],
+        "suggested_remediation": [
+          "Identify the scanning source; block it if external or unknown",
+          "Review which ports/services are exposed and close unused ones",
+          "Watch for follow-up attacks from the same source"
+        ],
+        "ground_truth": "Recon-PortScan",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The device is likely performing network reconnaissance, generating unusually high IRC traffic, packet rate, and ACK flags, rated medium severity.",
+        "why_flagged": "The autoencoder flagged extreme spikes in IRC share, packet rate, and ACK\u2011flag packets, indicating atypical scanning behavior.",
+        "remediation": [
+          "Immediately isolate or quarantine the affected IoT device",
+          "Block outbound IRC traffic at the firewall",
+          "Limit the device's packet rate or apply rate\u2011limiting rules",
+          "Review and update IDS/IPS signatures for reconnaissance patterns"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.68,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 180,
+        "window": 1069,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "Spoofing",
+        "mitre_technique": "T1557 Adversary-in-the-Middle",
+        "classifier_confidence": 0.997,
+        "detected_by": "Classifier",
+        "anomaly_score": 0.0101,
+        "score_vs_threshold": 0.03,
+        "top_abnormal_features": [
+          {
+            "feature": "Max",
+            "times_normal_error": 3.8
+          },
+          {
+            "feature": "Tot size",
+            "times_normal_error": 3.8
+          },
+          {
+            "feature": "AVG",
+            "times_normal_error": 3.7
+          }
+        ],
+        "suggested_remediation": [
+          "Check ARP/DNS tables for forged entries; flush caches",
+          "Enable dynamic ARP inspection / DNSSEC where available",
+          "Locate and isolate the device sending the forged replies"
+        ],
+        "ground_truth": "MITM-ArpSpoofing",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity spoofing event is likely occurring, indicating an adversary\u2011in\u2011the\u2011middle attack on IoT devices.",
+        "why_flagged": "Abnormally large packet size metrics (Max, Tot size, AVG) were 3.7\u20113.8\u00d7 higher than normal, suggesting forged traffic.",
+        "remediation": [
+          "Isolate the affected segment or device immediately",
+          "Validate and enforce MAC/IP binding or certificate\u2011based authentication",
+          "Update the device firmware and apply any security patches",
+          "Enable strict network segmentation and continuous traffic monitoring"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.74,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 121,
+        "window": 937,
+        "tier": "High",
+        "severity": "Medium",
+        "attack_type": "Unknown",
+        "mitre_technique": "n/a",
+        "classifier_confidence": 0.515,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.3572,
+        "score_vs_threshold": 4.28,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 702.2
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 192.3
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 178.5
+          }
+        ],
+        "suggested_remediation": [
+          "Capture traffic from the source for manual analysis",
+          "Compare with the device's normal behaviour; isolate if in doubt",
+          "Escalate to a security analyst"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "Unusual surge in IRC traffic combined with a spike in TCP ACK and SYN packets suggests a possible botnet command channel or scanning activity; severity is medium but alert tier is high.",
+        "why_flagged": "The autoencoder saw IRC share 702\u00d7, ACK flag share 192\u00d7, and SYN flag share 178\u00d7 higher than normal, indicating abnormal protocol use and connection attempts.",
+        "remediation": [
+          "Isolate the affected IoT segment from the network immediately",
+          "Block outbound IRC (port 6667) and related traffic at the firewall",
+          "Inspect the devices generating the traffic for malware and reset/reimage them",
+          "Update IDS signatures and enable stricter outbound traffic controls"
+        ],
+        "caveat": "The attack type is uncertain due to low classifier confidence.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.75,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 320,
+        "window": 1487,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "Web",
+        "mitre_technique": "T1190 Exploit Public-Facing Application",
+        "classifier_confidence": 0.999,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 0.531,
+        "score_vs_threshold": 1.68,
+        "top_abnormal_features": [
+          {
+            "feature": "HTTP",
+            "times_normal_error": 87.1
+          },
+          {
+            "feature": "HTTPS",
+            "times_normal_error": 34.5
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 21.1
+          }
+        ],
+        "suggested_remediation": [
+          "Block the source and review web server/application logs",
+          "Check the device's web interface for unexpected changes or files",
+          "Patch the device firmware / web application"
+        ],
+        "ground_truth": "SqlInjection",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity web\u2011based exploit is likely targeting a public\u2011facing IoT device, and the models are very confident it\u2019s malicious.",
+        "why_flagged": "The share of HTTP, HTTPS and TCP SYN packets is dozens of times higher than normal, indicating abnormal web traffic and scanning activity.",
+        "remediation": [
+          "Immediately isolate the affected IoT device from the network",
+          "Block inbound HTTP/HTTPS traffic to the device at the firewall",
+          "Apply any available firmware patches or security updates to the device",
+          "Enable strict logging and monitor for further anomalous traffic"
+        ],
+        "caveat": "Model confidence is high, but the exact exploit details are uncertain.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.81,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 23,
+        "window": 574,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "BruteForce",
+        "mitre_technique": "T1110 Brute Force",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 1.5537,
+        "score_vs_threshold": 4.9,
+        "top_abnormal_features": [
+          {
+            "feature": "ece_flag_number",
+            "times_normal_error": 471.8
+          },
+          {
+            "feature": "psh_flag_number",
+            "times_normal_error": 203.6
+          },
+          {
+            "feature": "SSH",
+            "times_normal_error": 152.4
+          }
+        ],
+        "suggested_remediation": [
+          "Block the source after repeated failed logins",
+          "Force a password change and enable MFA on the targeted account",
+          "Disable password login where keys/certificates can be used"
+        ],
+        "ground_truth": "DictionaryBruteForce",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity brute\u2011force attack is likely underway, targeting IoT devices via abnormal TCP flag usage and a surge in SSH traffic.",
+        "why_flagged": "The autoencoder flagged extreme spikes in ECE and PSH flag shares and SSH traffic, far beyond normal patterns, indicating credential\u2011guessing attempts.",
+        "remediation": [
+          "Immediately block or rate\u2011limit the source IP(s) generating the anomalous traffic",
+          "Enforce strong, unique passwords or key\u2011based authentication on all IoT devices",
+          "Enable account lockout after a few failed login attempts",
+          "Increase logging and monitor for further failed SSH connections"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.77,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 65,
+        "window": 851,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DDoS",
+        "mitre_technique": "T1498 Network Denial of Service",
+        "classifier_confidence": 0.929,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.4114,
+        "score_vs_threshold": 4.46,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 545.3
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 208.2
+          },
+          {
+            "feature": "HTTP",
+            "times_normal_error": 163.9
+          }
+        ],
+        "suggested_remediation": [
+          "Rate-limit or block the flooding sources at the gateway/firewall",
+          "Enable SYN cookies / flood protection on the targeted service",
+          "Contact the ISP or upstream provider if the link is saturated"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity DDoS attack is likely underway, overwhelming the network with abnormal IRC, ACK\u2011flagged TCP, and HTTP traffic.",
+        "why_flagged": "The autoencoder saw IRC, ACK flag packets, and HTTP volumes many times above normal (545\u00d7, 208\u00d7, 164\u00d7).",
+        "remediation": [
+          "Block or rate\u2011limit inbound IRC and HTTP traffic from suspicious sources",
+          "Apply TCP SYN/ACK flood mitigation rules on the firewall",
+          "Enable upstream DDoS scrubbing or activate ISP mitigation services",
+          "Monitor traffic baselines and adjust IDS thresholds"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.62,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 88,
+        "window": 880,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DoS",
+        "mitre_technique": "T1499 Endpoint Denial of Service",
+        "classifier_confidence": 0.621,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 4.2464,
+        "score_vs_threshold": 13.4,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 18383.0
+          },
+          {
+            "feature": "rst_flag_number",
+            "times_normal_error": 830.4
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 526.2
+          }
+        ],
+        "suggested_remediation": [
+          "Block or rate-limit the source address",
+          "Check the targeted device/service is still responding; restart if needed",
+          "Enable per-source connection limits"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity DoS attack is likely underway, characterized by an extreme surge in IRC traffic and a flood of TCP SYN and RST packets.",
+        "why_flagged": "The autoencoder flagged the traffic because IRC share is ~18,383\u00d7 normal and SYN/RST flag shares are >500\u00d7 normal, indicating a massive packet\u2011flood pattern.",
+        "remediation": [
+          "Identify and block the offending source IP(s) at the network edge",
+          "Rate\u2011limit or temporarily disable IRC services on affected devices",
+          "Apply TCP SYN/RST flood mitigation (e.g., SYN cookies, firewall rules)",
+          "Increase monitoring and alerting on IoT gateway traffic"
+        ],
+        "caveat": "Classifier confidence is moderate (0.621), so the exact attack vector may need verification.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.97,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 227,
+        "window": 1187,
+        "tier": "High",
+        "severity": "Critical",
+        "attack_type": "Mirai",
+        "mitre_technique": "T1584.005 Compromise Infrastructure: Botnet",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 3.2199,
+        "score_vs_threshold": 10.16,
+        "top_abnormal_features": [
+          {
+            "feature": "Header_Length",
+            "times_normal_error": 1354.0
+          },
+          {
+            "feature": "UDP",
+            "times_normal_error": 661.1
+          },
+          {
+            "feature": "Min",
+            "times_normal_error": 256.4
+          }
+        ],
+        "suggested_remediation": [
+          "Isolate the infected IoT device from the network (VLAN/quarantine)",
+          "Factory-reset the device and change default credentials",
+          "Block outbound traffic from IoT devices except to known services"
+        ],
+        "ground_truth": "Mirai-greeth_flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A device is likely part of a Mirai botnet generating abnormal traffic, and the alert is critical.",
+        "why_flagged": "Header length, UDP share, and minimum packet size are far beyond normal values, indicating botnet-like packet patterns.",
+        "remediation": [
+          "Immediately isolate the affected IoT device from the network",
+          "Block outbound traffic to known Mirai C2 servers or unusual UDP destinations",
+          "Apply latest firmware patches and change default credentials on the device",
+          "Enable continuous monitoring for similar anomalies on other devices"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.78,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 14,
+        "window": 465,
+        "tier": "High",
+        "severity": "Medium",
+        "attack_type": "Recon",
+        "mitre_technique": "T1046 Network Service Discovery",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 1.9505,
+        "score_vs_threshold": 6.16,
+        "top_abnormal_features": [
+          {
+            "feature": "ICMP",
+            "times_normal_error": 1017.3
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 228.8
+          },
+          {
+            "feature": "HTTPS",
+            "times_normal_error": 93.2
+          }
+        ],
+        "suggested_remediation": [
+          "Identify the scanning source; block it if external or unknown",
+          "Review which ports/services are exposed and close unused ones",
+          "Watch for follow-up attacks from the same source"
+        ],
+        "ground_truth": "Recon-PortScan",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The model detected a medium\u2011severity reconnaissance sweep, likely probing network services via unusually high ICMP, TCP ACK, and HTTPS traffic.",
+        "why_flagged": "ICMP, ACK flag, and HTTPS share are each thousands of times higher than normal, indicating systematic scanning behavior.",
+        "remediation": [
+          "Isolate or block the source device/IP at the network edge",
+          "Disable or rate\u2011limit unnecessary ICMP traffic on the segment",
+          "Review firewall rules to restrict unexpected HTTPS connections from the device",
+          "Enable continuous monitoring for further anomalous traffic from the same source"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.63,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 197,
+        "window": 1136,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "Spoofing",
+        "mitre_technique": "T1557 Adversary-in-the-Middle",
+        "classifier_confidence": 1.0,
+        "detected_by": "Classifier",
+        "anomaly_score": 0.0294,
+        "score_vs_threshold": 0.09,
+        "top_abnormal_features": [
+          {
+            "feature": "Min",
+            "times_normal_error": 16.1
+          },
+          {
+            "feature": "Max",
+            "times_normal_error": 4.5
+          },
+          {
+            "feature": "Rate",
+            "times_normal_error": 4.4
+          }
+        ],
+        "suggested_remediation": [
+          "Check ARP/DNS tables for forged entries; flush caches",
+          "Enable dynamic ARP inspection / DNSSEC where available",
+          "Locate and isolate the device sending the forged replies"
+        ],
+        "ground_truth": "MITM-ArpSpoofing",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity spoofing event (MITRE T1557) was detected, indicating a likely man\u2011in\u2011the\u2011middle attempt on the IoT segment.",
+        "why_flagged": "Abnormally low minimum packet size, unusually high maximum packet size, and elevated packet rate suggest crafted traffic typical of spoofed communications.",
+        "remediation": [
+          "Immediately isolate the affected IoT device or segment from the network",
+          "Check and correct ARP/DHCP tables for duplicate or unexpected MAC\u2011IP bindings",
+          "Apply or update mutual authentication (e.g., TLS, device certificates) and enforce strong network\u2011level encryption",
+          "Review and patch firmware on the device and enable continuous traffic monitoring for similar patterns"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.75,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 148,
+        "window": 971,
+        "tier": "High",
+        "severity": "Medium",
+        "attack_type": "Unknown",
+        "mitre_technique": "n/a",
+        "classifier_confidence": 0.547,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.3221,
+        "score_vs_threshold": 4.17,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 531.2
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 189.2
+          },
+          {
+            "feature": "HTTP",
+            "times_normal_error": 164.6
+          }
+        ],
+        "suggested_remediation": [
+          "Capture traffic from the source for manual analysis",
+          "Compare with the device's normal behaviour; isolate if in doubt",
+          "Escalate to a security analyst"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The device is generating an unusually high proportion of IRC, TCP ACK, and HTTP traffic, indicating potentially malicious activity of medium severity, though the exact attack type is uncertain.",
+        "why_flagged": "The autoencoder flagged extreme reconstruction errors on IRC (531\u00d7), ACK flag count (189\u00d7), and HTTP (165\u00d7) shares, showing traffic patterns far from normal.",
+        "remediation": [
+          "Isolate or quarantine the affected IoT device immediately",
+          "Block outbound IRC and unexpected HTTP traffic from the device at the firewall",
+          "Inspect the device for compromised processes or unauthorized services",
+          "Update the device firmware and apply security patches"
+        ],
+        "caveat": "The model could not confidently identify the attack type.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.88,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 20,
+        "window": 526,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "BruteForce",
+        "mitre_technique": "T1110 Brute Force",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 0.8048,
+        "score_vs_threshold": 2.54,
+        "top_abnormal_features": [
+          {
+            "feature": "DNS",
+            "times_normal_error": 122.6
+          },
+          {
+            "feature": "psh_flag_number",
+            "times_normal_error": 86.0
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 49.4
+          }
+        ],
+        "suggested_remediation": [
+          "Block the source after repeated failed logins",
+          "Force a password change and enable MFA on the targeted account",
+          "Disable password login where keys/certificates can be used"
+        ],
+        "ground_truth": "DictionaryBruteForce",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A high\u2011severity brute\u2011force attack is underway, targeting IoT devices with an unusually high volume of DNS queries and TCP flag activity.",
+        "why_flagged": "The DNS share, PSH flag count, and SYN flag count are each dozens of times higher than normal, indicating automated credential\u2011guessing traffic.",
+        "remediation": [
+          "Immediately block or rate\u2011limit the offending source IP(s) at the firewall",
+          "Enforce account lockout or throttling on authentication services for IoT devices",
+          "Verify and strengthen device credentials (unique, complex passwords or certificates)",
+          "Enable continuous monitoring and alerting for repeated authentication failures"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.73,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 110,
+        "window": 919,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DDoS",
+        "mitre_technique": "T1498 Network Denial of Service",
+        "classifier_confidence": 0.647,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.3783,
+        "score_vs_threshold": 4.35,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 535.3
+          },
+          {
+            "feature": "ack_flag_number",
+            "times_normal_error": 205.9
+          },
+          {
+            "feature": "HTTP",
+            "times_normal_error": 164.2
+          }
+        ],
+        "suggested_remediation": [
+          "Rate-limit or block the flooding sources at the gateway/firewall",
+          "Enable SYN cookies / flood protection on the targeted service",
+          "Contact the ISP or upstream provider if the link is saturated"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The autoencoder flagged a high\u2011severity DDoS event, likely flooding the network with IRC, HTTP and ACK\u2011heavy traffic.",
+        "why_flagged": "Abnormally high shares of IRC, TCP ACK packets, and HTTP traffic (hundreds of times normal) indicate a flood.",
+        "remediation": [
+          "Identify and block source IPs generating the IRC/HTTP flood",
+          "Apply rate\u2011limiting or QoS rules for IRC, HTTP, and ACK traffic",
+          "Enable upstream DDoS mitigation or scrubbing service",
+          "Increase monitoring of traffic patterns and alert thresholds"
+        ],
+        "caveat": "Classifier confidence is moderate (0.647), so the exact attack vector may be uncertain.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 0.82,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 87,
+        "window": 879,
+        "tier": "High",
+        "severity": "High",
+        "attack_type": "DoS",
+        "mitre_technique": "T1499 Endpoint Denial of Service",
+        "classifier_confidence": 0.658,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 4.8358,
+        "score_vs_threshold": 15.26,
+        "top_abnormal_features": [
+          {
+            "feature": "IRC",
+            "times_normal_error": 16813.6
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 2846.6
+          },
+          {
+            "feature": "rst_flag_number",
+            "times_normal_error": 1358.4
+          }
+        ],
+        "suggested_remediation": [
+          "Block or rate-limit the source address",
+          "Check the targeted device/service is still responding; restart if needed",
+          "Enable per-source connection limits"
+        ],
+        "ground_truth": "DDoS-SYN_Flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "The autoencoder flagged a high\u2011severity DoS event, likely a flood of IRC\u2011based traffic with excessive SYN and RST packets, indicating a denial\u2011of\u2011service attack on the network.",
+        "why_flagged": "The IRC share, SYN flag count, and RST flag count are each thousands of times higher than normal, suggesting massive connection\u2011reset and flood activity.",
+        "remediation": [
+          "Identify and isolate the source IP(s) generating the IRC flood and block them at the firewall",
+          "Apply rate\u2011limiting or QoS rules for IRC and TCP SYN/RST traffic on affected segments",
+          "Disable or restrict IRC services on IoT devices until the attack subsides",
+          "Increase monitoring of TCP flag anomalies and alert on further spikes"
+        ],
+        "caveat": "Classifier confidence is moderate (0.658), so the exact attack vector may need verification.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 1.02,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 207,
+        "window": 1160,
+        "tier": "High",
+        "severity": "Critical",
+        "attack_type": "Mirai",
+        "mitre_technique": "T1584.005 Compromise Infrastructure: Botnet",
+        "classifier_confidence": 1.0,
+        "detected_by": "Autoencoder + classifier",
+        "anomaly_score": 3.1063,
+        "score_vs_threshold": 9.81,
+        "top_abnormal_features": [
+          {
+            "feature": "Header_Length",
+            "times_normal_error": 1299.9
+          },
+          {
+            "feature": "UDP",
+            "times_normal_error": 660.8
+          },
+          {
+            "feature": "Min",
+            "times_normal_error": 182.5
+          }
+        ],
+        "suggested_remediation": [
+          "Isolate the infected IoT device from the network (VLAN/quarantine)",
+          "Factory-reset the device and change default credentials",
+          "Block outbound traffic from IoT devices except to known services"
+        ],
+        "ground_truth": "Mirai-greeth_flood",
+        "is_true_attack": true
+      },
+      "explanation": {
+        "summary": "A critical Mirai botnet infection is likely active on the IoT device, posing a severe threat.",
+        "why_flagged": "Header length, UDP share, and minimum packet size are dramatically higher than normal, indicating Mirai\u2011style traffic patterns.",
+        "remediation": [
+          "Immediately isolate the affected device from the network",
+          "Block outbound traffic to known C2/IPs and stop scanning ports",
+          "Apply latest firmware and reset device credentials",
+          "Run a full malware scan and reinstall clean firmware if needed"
+        ],
+        "caveat": "",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 1.95,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    },
+    {
+      "alert": {
+        "alert_id": 30,
+        "window": 739,
+        "tier": "High",
+        "severity": "Medium",
+        "attack_type": "Unknown",
+        "mitre_technique": "n/a",
+        "classifier_confidence": 0.496,
+        "detected_by": "Autoencoder",
+        "anomaly_score": 1.4792,
+        "score_vs_threshold": 4.67,
+        "top_abnormal_features": [
+          {
+            "feature": "ICMP",
+            "times_normal_error": 1197.3
+          },
+          {
+            "feature": "rst_flag_number",
+            "times_normal_error": 92.5
+          },
+          {
+            "feature": "syn_flag_number",
+            "times_normal_error": 46.8
+          }
+        ],
+        "suggested_remediation": [
+          "Capture traffic from the source for manual analysis",
+          "Compare with the device's normal behaviour; isolate if in doubt",
+          "Escalate to a security analyst"
+        ],
+        "ground_truth": "BenignTraffic",
+        "is_true_attack": false
+      },
+      "explanation": {
+        "summary": "The network is seeing an unusually high volume of ICMP traffic together with spikes in TCP RST and SYN flags, indicating possible scanning or flood activity; severity is medium but flagged as high priority.",
+        "why_flagged": "ICMP share is ~1200\u00d7 normal and RST/SYN flag shares are 93\u00d7 and 47\u00d7 normal, suggesting abnormal packet\u2011type distribution.",
+        "remediation": [
+          "Block or rate\u2011limit ICMP traffic from the offending source(s)",
+          "Inspect and possibly block hosts generating excessive RST/SYN packets",
+          "Enable logging and capture packets for deeper analysis",
+          "Review firewall rules and tighten inbound TCP connection policies"
+        ],
+        "caveat": "The classifier confidence is low and the attack type is unknown, so the exact nature of the threat is uncertain.",
+        "source": "groq",
+        "model": "openai/gpt-oss-120b",
+        "latency_s": 3.0,
+        "error": ""
+      },
+      "checks": {
+        "valid_reply": true,
+        "consistent_type": true,
+        "grounded_in_features": true,
+        "no_invented_details": true
+      }
+    }
+  ]
+}

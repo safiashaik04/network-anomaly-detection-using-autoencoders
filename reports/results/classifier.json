@@ -1,0 +1,267 @@
+{
+  "backend": "sklearn-hgb",
+  "fit_seconds": 44.55495500564575,
+  "predict_seconds": 7.444033861160278,
+  "train_rows": 492295,
+  "confidence_threshold": 0.6,
+  "classifier_alone": {
+    "accuracy": 0.8439892149054452,
+    "macro_f1": 0.7580265007356357,
+    "per_class": {
+      "Benign": {
+        "precision": 0.8566205063320526,
+        "recall": 0.8224248030223669,
+        "f1-score": 0.8391744371162156,
+        "support": 89731.0
+      },
+      "DDoS": {
+        "precision": 0.8889976329206118,
+        "recall": 0.9569609708690291,
+        "f1-score": 0.9217281862696899,
+        "support": 122447.0
+      },
+      "DoS": {
+        "precision": 0.8434140578854105,
+        "recall": 0.6602395154205392,
+        "f1-score": 0.7406696579090697,
+        "support": 43254.0
+      },
+      "Mirai": {
+        "precision": 0.9998045566227385,
+        "recall": 0.9977153046724806,
+        "f1-score": 0.9987588380492839,
+        "support": 35891.0
+      },
+      "Recon": {
+        "precision": 0.6428427757291317,
+        "recall": 0.7904695164681149,
+        "f1-score": 0.7090535968496368,
+        "support": 48518.0
+      },
+      "Spoofing": {
+        "precision": 0.9010953309198924,
+        "recall": 0.8452329124945581,
+        "f1-score": 0.872270644262737,
+        "support": 22970.0
+      },
+      "Web": {
+        "precision": 0.6172003961703533,
+        "recall": 0.3779440008086526,
+        "f1-score": 0.46881073286941255,
+        "support": 9893.0
+      },
+      "BruteForce": {
+        "precision": 0.6995382585751979,
+        "recall": 0.405933014354067,
+        "f1-score": 0.5137459125590408,
+        "support": 5225.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        73797,
+        45,
+        6,
+        0,
+        13671,
+        1040,
+        785,
+        387
+      ],
+      [
+        25,
+        117177,
+        5162,
+        2,
+        59,
+        9,
+        11,
+        2
+      ],
+      [
+        0,
+        14491,
+        28558,
+        2,
+        194,
+        4,
+        2,
+        3
+      ],
+      [
+        3,
+        52,
+        2,
+        35809,
+        4,
+        21,
+        0,
+        0
+      ],
+      [
+        8025,
+        15,
+        123,
+        0,
+        38352,
+        670,
+        966,
+        367
+      ],
+      [
+        1743,
+        17,
+        5,
+        3,
+        1401,
+        19415,
+        331,
+        55
+      ],
+      [
+        1465,
+        11,
+        4,
+        0,
+        4274,
+        303,
+        3739,
+        97
+      ],
+      [
+        1091,
+        0,
+        0,
+        0,
+        1705,
+        84,
+        224,
+        2121
+      ]
+    ],
+    "labels": [
+      "Benign",
+      "DDoS",
+      "DoS",
+      "Mirai",
+      "Recon",
+      "Spoofing",
+      "Web",
+      "BruteForce"
+    ]
+  },
+  "pipeline": {
+    "attack_outcomes": {
+      "Caught + correctly named": 0.5272729165365478,
+      "Missed": 0.3773169834627582,
+      "Caught as Unknown": 0.05950075989423938,
+      "Caught, wrong type": 0.0358399433722649,
+      "Caught, then dismissed": 6.939673418968904e-05
+    },
+    "normal_outcomes": {
+      "Correctly ignored": 88913,
+      "False alarm raised": 652,
+      "False alarm dismissed": 166
+    },
+    "per_category": {
+      "DDoS": {
+        "Caught + correctly named": 0.7238968696660596,
+        "Caught as Unknown": 0.06618373663707564,
+        "Caught, then dismissed": 0.0,
+        "Caught, wrong type": 0.01577008828309391,
+        "Missed": 0.19414930541377085
+      },
+      "DoS": {
+        "Caught + correctly named": 0.4867989087714431,
+        "Caught as Unknown": 0.18160170157673278,
+        "Caught, then dismissed": 0.0,
+        "Caught, wrong type": 0.18430665371988716,
+        "Missed": 0.14729273593193692
+      },
+      "Mirai": {
+        "Caught + correctly named": 0.7081162408403221,
+        "Caught as Unknown": 0.0001114485525619236,
+        "Caught, then dismissed": 0.0,
+        "Caught, wrong type": 0.0003343456576857708,
+        "Missed": 0.2914379649494302
+      },
+      "Recon": {
+        "Caught + correctly named": 0.30654602415598337,
+        "Caught as Unknown": 0.01401541695865452,
+        "Caught, then dismissed": 0.000226719980213529,
+        "Caught, wrong type": 0.00185498165629251,
+        "Missed": 0.6773568572488561
+      },
+      "Spoofing": {
+        "Caught + correctly named": 0.026425772747061385,
+        "Caught as Unknown": 0.004832390074009578,
+        "Caught, then dismissed": 8.7070091423596e-05,
+        "Caught, wrong type": 0.002742707879843274,
+        "Missed": 0.9659120592076622
+      },
+      "Web": {
+        "Caught + correctly named": 0.035580713635904176,
+        "Caught as Unknown": 0.025876882644293945,
+        "Caught, then dismissed": 0.00010108157282927322,
+        "Caught, wrong type": 0.014858991205903165,
+        "Missed": 0.9235823309410695
+      },
+      "BruteForce": {
+        "Caught + correctly named": 0.19464114832535886,
+        "Caught as Unknown": 0.026411483253588518,
+        "Caught, then dismissed": 0.0011483253588516747,
+        "Caught, wrong type": 0.02181818181818182,
+        "Missed": 0.7559808612440191
+      }
+    }
+  },
+  "hybrid": [
+    {
+      "classifier_confidence": 0.6,
+      "detection_rate": 0.8960922698977786,
+      "false_alarm_rate": 0.07370919749027649,
+      "per_category_detection": {
+        "DDoS": 0.9959329342491037,
+        "DoS": 0.9900124843945068,
+        "Mirai": 0.9997213786185952,
+        "Recon": 0.6515932231336824,
+        "Spoofing": 0.8286895951240749,
+        "Web": 0.4522389568381684,
+        "BruteForce": 0.474066985645933
+      }
+    },
+    {
+      "classifier_confidence": 0.9,
+      "detection_rate": 0.800956286997134,
+      "false_alarm_rate": 0.010654066041836155,
+      "per_category_detection": {
+        "DDoS": 0.9456907886677501,
+        "DoS": 0.9321681231793592,
+        "Mirai": 0.9988019280599594,
+        "Recon": 0.36693598252195064,
+        "Spoofing": 0.7629952111449717,
+        "Web": 0.18437278884059435,
+        "BruteForce": 0.32842105263157895
+      }
+    },
+    {
+      "classifier_confidence": 0.99,
+      "detection_rate": 0.768804780047051,
+      "false_alarm_rate": 0.009149569268145903,
+      "per_category_detection": {
+        "DDoS": 0.911733239687375,
+        "DoS": 0.9165626300457761,
+        "Mirai": 0.99768744253434,
+        "Recon": 0.32923863308462836,
+        "Spoofing": 0.6895515890291685,
+        "Web": 0.12139896896795714,
+        "BruteForce": 0.2798086124401914
+      }
+    }
+  ],
+  "autoencoder_alone": {
+    "detection_rate": 0.6226830165372418,
+    "false_alarm_rate": 0.009116136006508341
+  },
+  "feature_importance_top10": {}
+}

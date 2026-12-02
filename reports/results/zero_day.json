@@ -1,0 +1,82 @@
+{
+  "confidence_threshold": 0.6,
+  "rows": [
+    {
+      "held_out": "DDoS",
+      "test_rows": 122447,
+      "ae_detected": 0.8058506945862292,
+      "flagged_unknown": 0.1303421071973997,
+      "flagged_wrong_type": 0.6754350862005603,
+      "flagged_dismissed_benign": 7.350118826921035e-05,
+      "most_common_wrong_label": "DoS",
+      "median_confidence_unseen": 0.9961401638507962,
+      "median_confidence_known": 0.9998852149608338
+    },
+    {
+      "held_out": "DoS",
+      "test_rows": 43254,
+      "ae_detected": 0.8527072640680631,
+      "flagged_unknown": 0.0022425671614185972,
+      "flagged_wrong_type": 0.8504646969066445,
+      "flagged_dismissed_benign": 0.0,
+      "most_common_wrong_label": "DDoS",
+      "median_confidence_unseen": 0.9999295380629576,
+      "median_confidence_known": 0.9999771233542909
+    },
+    {
+      "held_out": "Mirai",
+      "test_rows": 35891,
+      "ae_detected": 0.7085620350505698,
+      "flagged_unknown": 0.005460979075534256,
+      "flagged_wrong_type": 0.7031010559750355,
+      "flagged_dismissed_benign": 0.0,
+      "most_common_wrong_label": "DDoS",
+      "median_confidence_unseen": 0.9068668849738615,
+      "median_confidence_known": 0.9591912638207385
+    },
+    {
+      "held_out": "Recon",
+      "test_rows": 48518,
+      "ae_detected": 0.3226431427511439,
+      "flagged_unknown": 0.09645904612721053,
+      "flagged_wrong_type": 0.2171565192299765,
+      "flagged_dismissed_benign": 0.009027577393956881,
+      "most_common_wrong_label": "DoS",
+      "median_confidence_unseen": 0.6859350425398101,
+      "median_confidence_known": 0.998215347443443
+    },
+    {
+      "held_out": "Spoofing",
+      "test_rows": 22970,
+      "ae_detected": 0.03408794079233783,
+      "flagged_unknown": 0.017762298650413583,
+      "flagged_wrong_type": 0.016020896821941664,
+      "flagged_dismissed_benign": 0.000304745319982586,
+      "most_common_wrong_label": "Recon",
+      "median_confidence_unseen": 0.5584081876112981,
+      "median_confidence_known": 0.9867320324651543
+    },
+    {
+      "held_out": "Web",
+      "test_rows": 9893,
+      "ae_detected": 0.07641766905893056,
+      "flagged_unknown": 0.02921257454765996,
+      "flagged_wrong_type": 0.04639644192863641,
+      "flagged_dismissed_benign": 0.0008086525826341858,
+      "most_common_wrong_label": "Recon",
+      "median_confidence_unseen": 0.6187721003356249,
+      "median_confidence_known": 0.9960774408814232
+    },
+    {
+      "held_out": "BruteForce",
+      "test_rows": 5225,
+      "ae_detected": 0.24401913875598086,
+      "flagged_unknown": 0.026602870813397128,
+      "flagged_wrong_type": 0.2111004784688995,
+      "flagged_dismissed_benign": 0.00631578947368421,
+      "most_common_wrong_label": "Recon",
+      "median_confidence_unseen": 0.6395748357660346,
+      "median_confidence_known": 0.9949253987267044
+    }
+  ]
+}

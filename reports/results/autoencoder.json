@@ -1,0 +1,77 @@
+{
+  "model": "autoencoder",
+  "threshold": 0.31679531931877136,
+  "threshold_percentile": 99.0,
+  "detection_rate": 0.6226830165372418,
+  "false_alarm_rate": 0.009116136006508341,
+  "precision": 0.9954624626956744,
+  "f1": 0.7661333014566506,
+  "roc_auc": 0.9369663088524385,
+  "pr_auc": 0.9802750875872333,
+  "confusion": {
+    "tp": 179456,
+    "fp": 818,
+    "fn": 108742,
+    "tn": 88913
+  },
+  "per_category_detection": {
+    "DDoS": 0.8058506945862292,
+    "DoS": 0.8527072640680631,
+    "Mirai": 0.7085620350505698,
+    "Recon": 0.3226431427511439,
+    "Spoofing": 0.03408794079233783,
+    "Web": 0.07641766905893056,
+    "BruteForce": 0.24401913875598086
+  },
+  "threshold_sweep": [
+    {
+      "percentile": 90,
+      "threshold": 0.06674027442932129,
+      "false_alarm_rate": 0.0968227257023771,
+      "detection_rate": 0.8362341168224623
+    },
+    {
+      "percentile": 95,
+      "threshold": 0.10755286365747452,
+      "false_alarm_rate": 0.04823305212245489,
+      "detection_rate": 0.757538220251355
+    },
+    {
+      "percentile": 97,
+      "threshold": 0.15102005004882812,
+      "false_alarm_rate": 0.028395983550835273,
+      "detection_rate": 0.7264346039875363
+    },
+    {
+      "percentile": 98,
+      "threshold": 0.19641831517219543,
+      "false_alarm_rate": 0.01884521514303864,
+      "detection_rate": 0.6863267614626055
+    },
+    {
+      "percentile": 99,
+      "threshold": 0.31679531931877136,
+      "false_alarm_rate": 0.009116136006508341,
+      "detection_rate": 0.6226830165372418
+    },
+    {
+      "percentile": 99.5,
+      "threshold": 0.5096012949943542,
+      "false_alarm_rate": 0.004714089890896123,
+      "detection_rate": 0.5540496464236393
+    },
+    {
+      "percentile": 99.9,
+      "threshold": 1.2102233171463013,
+      "false_alarm_rate": 0.0008915536436682975,
+      "detection_rate": 0.4028966196850776
+    }
+  ],
+  "training": {
+    "epochs_run": 143,
+    "best_val_loss": 0.030273054033371407,
+    "device": "cpu",
+    "train_seconds": 32.4699649810791
+  },
+  "quick_mode": false
+}

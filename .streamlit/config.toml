@@ -1,0 +1,4 @@
+# Dashboard theme. Blue accent for buttons, filters, tabs and sliders, so red is
+# reserved for alert severity. Restart `streamlit run` after changing this file.
+[theme]
+primaryColor = "#3B5BDB"
